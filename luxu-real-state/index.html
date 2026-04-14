@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxu Real Estate - Project Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans p-10">
+
+    <!-- Auth Widget (Esquina Superior Derecha) -->
+    <div class="fixed top-4 right-4 z-50">
+        <div id="logged-out-view" class="bg-white p-4 rounded-xl shadow-xl border border-gray-100 w-64">
+            <h3 class="text-sm font-bold mb-3 text-gray-700">Inicia sesión</h3>
+            <div class="space-y-2">
+                <button id="google-login-btn" class="w-full flex items-center justify-center gap-2 py-2 px-3 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-xs font-medium">
+                    <img src="https://www.google.com/favicon.ico" class="w-4 h-4"> Google
+                </button>
+                <button id="github-login-btn" class="w-full flex items-center justify-center gap-2 py-2 px-3 bg-gray-900 text-white rounded-lg hover:bg-black transition-colors text-xs font-medium">
+                    <img src="https://github.com/favicon.ico" class="w-4 h-4 invert"> GitHub
+                </button>
+            </div>
+            <p class="mt-2 text-[10px] text-gray-400 text-center italic">Cualquier cuenta vincula ambos servicios</p>
+        </div>
+
+        <div id="logged-in-view" class="hidden bg-white p-4 rounded-xl shadow-xl border border-gray-100 flex items-center gap-4">
+            <div class="flex items-center gap-3">
+                <img id="user-avatar" src="" class="w-10 h-10 rounded-full border border-gray-200">
+                <div>
+                    <p id="user-name" class="text-sm font-bold leading-none"></p>
+                    <p id="user-email" class="text-[10px] text-gray-500"></p>
+                </div>
+            </div>
+            <button id="logout-btn" class="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors">
+                <span class="material-icons text-sm">logout</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-12">
+            <h1 class="text-4xl font-bold mb-4">Luxu Real Estate - Project Overview</h1>
+            <p class="text-gray-600">Browse the different screens of the premium real estate application.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a href="/home_discover_screen/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Home Discover</h2>
+                    <p class="text-sm text-gray-500 mt-1">Property listing and search experience.</p>
+                </div>
+                <span class="text-2xl">🏠</span>
+            </a>
+            
+            <a href="/property_details_screen/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Property Details</h2>
+                    <p class="text-sm text-gray-500 mt-1">Detailed view of a single property.</p>
+                </div>
+                <span class="text-2xl">📄</span>
+            </a>
+            
+            <a href="/search_filters_screen/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Search Filters</h2>
+                    <p class="text-sm text-gray-500 mt-1">Advanced property filtering options.</p>
+                </div>
+                <span class="text-2xl">🔍</span>
+            </a>
+            
+            <a href="/favorites_list_screen/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Favorites List</h2>
+                    <p class="text-sm text-gray-500 mt-1">Saved properties for the user.</p>
+                </div>
+                <span class="text-2xl">❤️</span>
+            </a>
+            
+            <a href="/add_edit_property_form/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Add/Edit Property</h2>
+                    <p class="text-sm text-gray-500 mt-1">Form for managing property listings.</p>
+                </div>
+                <span class="text-2xl">✏️</span>
+            </a>
+            
+            <a href="/property_management_dashboard/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Management Dashboard</h2>
+                    <p class="text-sm text-gray-500 mt-1">Admin view for property management.</p>
+                </div>
+                <span class="text-2xl">📊</span>
+            </a>
+            
+            <a href="/admin_user_directory_cards/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">User Directory</h2>
+                    <p class="text-sm text-gray-500 mt-1">Admin list of users and agents.</p>
+                </div>
+                <span class="text-2xl">👥</span>
+            </a>
+            
+            <a href="/schedule_visit_screen/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Schedule Visit</h2>
+                    <p class="text-sm text-gray-500 mt-1">Booking experience for property tours.</p>
+                </div>
+                <span class="text-2xl">📅</span>
+            </a>
+            
+            <a href="/social_login_and_registration/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">Login & Registration</h2>
+                    <p class="text-sm text-gray-500 mt-1">Authentication screens.</p>
+                </div>
+                <span class="text-2xl">🔑</span>
+            </a>
+            
+            <a href="/user_profile_screen/" class="p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center justify-between group">
+                <div>
+                    <h2 class="text-xl font-semibold group-hover:text-teal-600">User Profile</h2>
+                    <p class="text-sm text-gray-500 mt-1">Manage personal settings and account.</p>
+                </div>
+                <span class="text-2xl">👤</span>
+            </a>
+        </div>
+        
+        <footer class="mt-20 border-t pt-8 text-center text-gray-400 text-sm">
+            <p>Ready to dev with Vite? Run <code>npm run dev</code></p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { getSession, signInWithGoogle, signInWithGithub, signOut } from './auth.js'
+
+        const loggedOutView = document.getElementById('logged-out-view');
+        const loggedInView = document.getElementById('logged-in-view');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const userEmail = document.getElementById('user-email');
+
+        async function updateAuthUI() {
+            const session = await getSession();
+            if (session) {
+                const user = session.user;
+                loggedOutView.classList.add('hidden');
+                loggedInView.classList.remove('hidden');
+                
+                // Priorizar datos reales de Google/GitHub, si no usar placeholders
+                userAvatar.src = user.user_metadata?.avatar_url || 'https://i.pravatar.cc/150?u=avatar';
+                userName.textContent = user.user_metadata?.full_name || user.email;
+                userEmail.textContent = user.email;
+            } else {
+                loggedOutView.classList.remove('hidden');
+                loggedInView.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('google-login-btn').addEventListener('click', async () => {
+            await signInWithGoogle();
+        });
+
+        document.getElementById('github-login-btn').addEventListener('click', async () => {
+            await signInWithGithub();
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await signOut();
+            window.location.reload();
+        });
+
+        updateAuthUI();
+    </script>
+</body>
+</html>
