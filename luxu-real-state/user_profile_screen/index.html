@@ -50,7 +50,7 @@
 <body class="bg-clear-day font-display text-nordic min-h-screen flex flex-col selection:bg-mosque selection:text-white">
 <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-nordic/5 px-6 py-4 flex items-center justify-between">
 <div class="flex items-center gap-12">
-<a class="text-2xl font-bold tracking-tight text-nordic flex items-center gap-2" href="#">
+<a class="text-2xl font-bold tracking-tight text-nordic flex items-center gap-2" href="/">
 <span class="w-8 h-8 bg-mosque rounded-lg flex items-center justify-center text-white font-bold text-lg">L</span>
                 LuxeEstate
             </a>
@@ -69,22 +69,28 @@
 <span class="material-icons">notifications_none</span>
 <span class="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full border border-white"></span>
 </button>
-<button class="w-10 h-10 rounded-full overflow-hidden border border-nordic/10">
-<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd_ouiePtERQTSfbcLEHNMJhNFxSXP8beK-4DetlBD_G0XENGPBbXjEfk08cNoUsGBoIWZRMRRoQTdL6tgGLyjrYglYUnUw7ce2O3Y6cHRIWZBN2BXU6YPG0jHhit2hPdam7opmhwpFjsGY68pDpCqMVQ6yj3wPulKs2X3PG2UcHOfoCZgt12BZpZ_XHj9-xT3VJHunaR-f6j8HYVS8FrTtKh_io3Iu2E7JIucJmHGGc4J0AF5MISFaObH51sFDruLCdwyyBAC3Cs"/>
-</button>
+<div class="flex items-center gap-3 pl-4 border-l border-nordic/10">
+    <div class="text-right hidden sm:block">
+        <p id="nav-user-name" class="text-xs font-bold leading-none"></p>
+        <p id="nav-user-email" class="text-[10px] text-nordic/50"></p>
+    </div>
+    <button class="w-10 h-10 rounded-full overflow-hidden border border-nordic/10">
+    <img id="nav-user-avatar" alt="User Avatar" class="w-full h-full object-cover" src="https://i.pravatar.cc/150?u=placeholder"/>
+    </button>
+</div>
 </div>
 </nav>
 <main class="flex-1 p-8 lg:p-12 xl:p-16 max-w-7xl mx-auto w-full">
 <header class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16 bg-hint-green p-8 rounded-3xl shadow-sm border border-nordic/5">
 <div class="flex items-center gap-6">
 <div class="relative group">
-<img alt="Profile portrait of a young woman with a friendly smile" class="w-24 h-24 lg:w-32 lg:h-32 rounded-full object-cover border-4 border-white shadow-lg" data-alt="Profile portrait of a young woman with a friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd_ouiePtERQTSfbcLEHNMJhNFxSXP8beK-4DetlBD_G0XENGPBbXjEfk08cNoUsGBoIWZRMRRoQTdL6tgGLyjrYglYUnUw7ce2O3Y6cHRIWZBN2BXU6YPG0jHhit2hPdam7opmhwpFjsGY68pDpCqMVQ6yj3wPulKs2X3PG2UcHOfoCZgt12BZpZ_XHj9-xT3VJHunaR-f6j8HYVS8FrTtKh_io3Iu2E7JIucJmHGGc4J0AF5MISFaObH51sFDruLCdwyyBAC3Cs"/>
+<img id="profile-avatar" alt="Profile portrait" class="w-24 h-24 lg:w-32 lg:h-32 rounded-full object-cover border-4 border-white shadow-lg" src="https://i.pravatar.cc/150?u=placeholder"/>
 <button class="absolute bottom-0 right-0 w-8 h-8 lg:w-10 lg:h-10 bg-mosque text-white rounded-full flex items-center justify-center hover:bg-nordic transition-colors shadow-md">
 <span class="material-icons text-sm lg:text-base">edit</span>
 </button>
 </div>
 <div>
-<h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-nordic mb-2">Melanie Ayuso Molina</h1>
+<h1 id="profile-name" class="text-3xl lg:text-4xl font-bold tracking-tight text-nordic mb-2">Cargando...</h1>
 <p class="text-nordic/70 font-light flex items-center gap-2">
 <span class="material-icons text-sm">location_on</span> San Francisco, CA
                         <span class="mx-2">•</span>
@@ -289,7 +295,7 @@
 <label class="block text-xs font-bold text-nordic/40 uppercase tracking-wider mb-2">Email Address</label>
 <div class="flex items-center gap-3 p-3 bg-clear-day rounded-lg border border-nordic/10">
 <span class="material-icons text-nordic/40">mail</span>
-<input class="bg-transparent border-none outline-none flex-1 text-nordic text-sm focus:ring-0 w-full" readonly="" type="email" value="melanieayuso27@gmail.com"/>
+<input id="profile-email-input" class="bg-transparent border-none outline-none flex-1 text-nordic text-sm focus:ring-0 w-full" readonly="" type="email" value="loading..."/>
 <button class="text-xs text-mosque font-medium">Change</button>
 </div>
 </div>
@@ -306,5 +312,36 @@
 </div>
 </section>
 </main>
+
+<script type="module">
+    import { getSession } from '../auth.js'
+
+    async function init() {
+        const session = await getSession();
+        if (session) {
+            const user = session.user;
+            const avatar = user.user_metadata?.avatar_url || 'https://i.pravatar.cc/150?u=avatar';
+            const name = user.user_metadata?.full_name || user.email;
+
+            // Update Nav
+            document.getElementById('nav-user-name').textContent = name;
+            document.getElementById('nav-user-email').textContent = user.email;
+            document.getElementById('nav-user-avatar').src = avatar;
+
+            // Update Header
+            document.getElementById('profile-avatar').src = avatar;
+            document.getElementById('profile-name').textContent = name;
+
+            // Update Settings
+            document.getElementById('profile-email-input').value = user.email;
+        } else {
+            // Redirect to home if not logged in (optional, but good for demo)
+            // window.location.href = '/';
+            document.getElementById('profile-name').textContent = "Invitado";
+        }
+    }
+
+    init();
+</script>
 
 </body></html>
